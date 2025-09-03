@@ -7,7 +7,6 @@ import iconShare from '../assets/compartir.png';
 import iconReportModal from '../assets/informesModal.png'; 
 import iconMiWa from '../assets/miWa.png'; 
 import iconTiktok from '../assets/tiktok.png'; 
-import iconInstagram from '../assets/instagram.png'; 
 import iconFacebook from '../assets/facebook.png'; 
 
 
@@ -31,7 +30,7 @@ let urlModalActualV = "";//para saber si se trata del anuncio, y agregar boton.
 
 //Constante
 const colapsarBotonera  = true; //Si es false, funciona con normalidad. Si es True, colapsar con la nueva logica
-const nombreNegocio = "Postres-Exhibición";//Se quema la variable del anuncio del cliente
+const nombreNegocio = "Menú - Exhibición";//Se quema la variable del anuncio del cliente
 const version = "v2.3.3.1";//Se quema la variable del anuncio del cliente
 
 //Información del Cliente
@@ -45,7 +44,7 @@ const urlCalendy = "https://calendly.com/adanmendezeng/reservar-espacio";
 const tiktokUser = "Emprendiendoconpostres";
 const facebookURL = "https://www.facebook.com/mundodepostres3"; // cámbialo si tienes tu URL exacta
 const instagramUser = "mundodepostresrr";
-const url1 = "";
+const url1 = "https://www.ubereats.com/store/burger-factory/ihwqG1SRWZKmcevLrL62TA";
 const url2 = ""; 
 const url3 = ""; 
 const url4 = "";
@@ -55,10 +54,10 @@ const url7 = "";
 const url8 = "";
 const url9 = "";
 const url10 = "";
-const mensajeWhats = encodeURIComponent("Hola :)");
+const mensajeWhats = encodeURIComponent("Hola, me gustaría hacer un pedido.");
 const mensajeWhats2 = encodeURIComponent("");
 const mensajeCompartir = encodeURIComponent("Ven, come y se feliz.");
-const mensajeGmail = encodeURIComponent("Me interesa el pasel de...");
+const mensajeGmail = encodeURIComponent("Me gustaría hacer un pedido.");
 
 // Cargar imágenes sin que truene si no existen
 let iconRewind, iconPlay, iconPause, iconForward, iconMute, iconVol, iconMenu;
@@ -70,7 +69,7 @@ let iconMiMail, iconReport, iconMaps;
 let iconPhone2, iconWhats2, iconWhats, iconGmail;
 let iconVisor, iconHome, iconComida, iconBebidas, iconPostres;
 let iconSeccionA, iconSeccionB, iconSeccionC;
-let iconRedes, iconAnuncio, iconGaleriaImagenes, iconDescargaPDF;
+let iconRedes, iconAnuncio, iconGaleriaImagenes, iconDescargaPDF, iconInstagram;
 
 try { iconRewind = require('../assets/preview.png'); } catch {}
 try { iconPlay = require('../assets/play.png'); } catch {}
@@ -81,6 +80,7 @@ try { iconVol = require('../assets/volumen.png'); } catch {}
 try { iconWhats2 = require('../assets/wa2.png'); } catch {}
 try { iconPhone2 = require('../assets/telefono2.png'); } catch {}
 
+try { iconInstagram = require('../assets/instagram.png'); } catch {}
 
 
 
@@ -319,7 +319,7 @@ const abrirTikTok = () => {
 
   const compartir = async () => {
     const shareData = {
-      title: "Delicias light",
+      title: "Deliciosos Jochos",
       text: decodeURIComponent(mensajeCompartir),
       url: window.location.href,
     };
@@ -641,8 +641,10 @@ return (
     <div className="botones-container">
 	  {/* Reproductor */}
       <div className="reproductor">
+        {iconComida && <button onClick={cambiarVista}><img src={iconComida} alt="comida" /></button>}
+        {iconBebidas && <button onClick={cambiarVista}><img src={iconBebidas} alt="bebidas" /></button>}
 		{iconMiWa && <button onClick={abrirMiWhatsApp}><img src={iconMiWa} alt="WhatsApp" /></button>}
-        {iconTiktok && <button onClick={abrirTikTok}><img src={iconTiktok} alt="TikTok" /></button>}
+		
         {iconMute && iconVol && (
           <button onClick={onToggleMute}>
             <img src={isMuted ? iconMute : iconVol} alt="Silenciar/Sonar" />
@@ -755,7 +757,7 @@ return (
             {iconPDF10 && <button onClick={() => manejarClickPDF(10)}><img src={iconPDF10} alt="PDF 10" /></button>}
 
             {/*Botones para las URL*/}
-            {/*{iconurl1 && <button onClick={() => abrirURL1()}><img src={iconurl1} alt="URL 1" /></button>}*/}
+            {iconurl1 && <button onClick={() => abrirURL1()}><img src={iconurl1} alt="URL 1" /></button>}
             {iconurl2 && <button onClick={() => abrirURL2()}><img src={iconurl2} alt="URL 2" /></button>}
             {iconurl3 && <button onClick={() => abrirURL3()}><img src={iconurl3} alt="URL 3" /></button>}
             {iconurl4 && <button onClick={() => abrirURL4()}><img src={iconurl4} alt="URL 4" /></button>}
@@ -891,7 +893,7 @@ return (
         transition={{ duration: 0.3, delay: 0.25 }}
       >
         <p className="dev-label">Desarrollado por:</p>
-        <h3>Postres Web</h3>
+        <h3>Mundo QR</h3>
       </motion.div>
 
       <motion.div

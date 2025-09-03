@@ -14,7 +14,7 @@ import SeccionC from './components/secciones/SeccionC';
 
 
 function App() {
-  const [componenteActivo, setComponenteActivo] = useState('secciona');
+  const [componenteActivo, setComponenteActivo] = useState('comida');
 
   // Cada vez que cambia la sección activa
   useEffect(() => {
@@ -45,12 +45,7 @@ function App() {
         return <SeccionB key="seccionb" />;//Web Responsive Galeria Interactiva
       case 'seccionc':
         return <SeccionC key="seccionc" />;//Web Responsive Galeria Interactiva
-      case 'secciona':
-        return <SeccionACanva key="seccionacanva" />;//Sección para lienzo Canva URL
-      case 'seccionb':
-        return <SeccionBCanva key="seccionbcanva" />;//Sección para lienzo Canva URL
-      case 'seccionc':
-        return <SeccionCCanva key="seccionccanva" />;//Sección para lienzo Canva URL
+	  default:
         return <Home key="home" />;//Contactnos, misión, visión
     }
   };
